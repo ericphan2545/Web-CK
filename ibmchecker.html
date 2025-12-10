@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Checker | Kiểm Tra Chỉ Số Cơ Thể</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="bg-pattern layout-centered">
+    <div class="container container-sm">
+        <div class="logo-centered">
+            <h1>🏃 BMI Checker</h1>
+            <p>Kiểm tra chỉ số cơ thể của bạn</p>
+        </div>
+
+        <div class="card">
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step-dot active" data-step="1"></div>
+                <div class="step-dot" data-step="2"></div>
+                <div class="step-dot" data-step="3"></div>
+                <div class="step-dot" data-step="4"></div>
+            </div>
+
+            <!-- Step 1: Gender -->
+            <div class="step active" id="step1">
+                <h2 class="step-title">Giới tính của bạn?</h2>
+                <div class="gender-options">
+                    <div class="gender-option" data-gender="male">
+                        <div class="icon">👨</div>
+                        <div class="label">Nam</div>
+                    </div>
+                    <div class="gender-option" data-gender="female">
+                        <div class="icon">👩</div>
+                        <div class="label">Nữ</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-full" id="btn-step1" onclick="nextStep(2)" disabled>Tiếp tục</button>
+            </div>
+
+            <!-- Step 2: Height -->
+            <div class="step" id="step2">
+                <h2 class="step-title">Chiều cao của bạn?</h2>
+                <div class="form-group">
+                    <label class="form-label">Nhập chiều cao (cm)</label>
+                    <div class="input-group">
+                        <input type="number" class="input-field" id="height" placeholder="Ví dụ: 170" min="100" max="250">
+                        <span class="input-unit">cm</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep(1)">Quay lại</button>
+                    <button class="btn btn-primary" id="btn-step2" onclick="nextStep(3)" disabled>Tiếp tục</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Weight -->
+            <div class="step" id="step3">
+                <h2 class="step-title">Cân nặng của bạn?</h2>
+                <div class="form-group">
+                    <label class="form-label">Nhập cân nặng (kg)</label>
+                    <div class="input-group">
+                        <input type="number" class="input-field" id="weight" placeholder="Ví dụ: 65" min="20" max="300">
+                        <span class="input-unit">kg</span>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep(2)">Quay lại</button>
+                    <button class="btn btn-primary" id="btn-step3" onclick="calculateBMI()" disabled>Xem kết quả</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Result -->
+            <div class="step" id="step4">
+                <div class="result-container">
+                    <h2 class="step-title">Kết quả của bạn</h2>
+                    
+                    <div class="bmi-display">
+                        <div class="bmi-value" id="bmi-value">--</div>
+                        <div class="bmi-label">Chỉ số BMI</div>
+                    </div>
+
+                    <div class="bmi-status" id="bmi-status">--</div>
+
+                    <div class="bmi-scale">
+                        <div class="scale-segment scale-underweight"></div>
+                        <div class="scale-segment scale-normal"></div>
+                        <div class="scale-segment scale-overweight"></div>
+                        <div class="scale-segment scale-obese"></div>
+                    </div>
+                    <div class="bmi-pointer">
+                        <div class="pointer" id="bmi-pointer"></div>
+                    </div>
+                    <div class="scale-labels">
+                        <span>Gầy</span>
+                        <span>Bình thường</span>
+                        <span>Thừa cân</span>
+                        <span>Béo phì</span>
+                    </div>
+
+                    <div class="advice-box">
+                        <div class="advice-title">💡 Lời khuyên</div>
+                        <p class="advice-text" id="advice-text">--</p>
+                    </div>
+
+                    <!-- Nutrition Section -->
+                    <div class="nutrition-section">
+                        <h3 class="nutrition-title">🥗 Dinh dưỡng cần nạp mỗi ngày</h3>
+                        
+                        <div class="calorie-display">
+                            <div class="calorie-label">Lượng calo khuyến nghị</div>
+                            <div class="calorie-value" id="calorie-value">--</div>
+                            <div class="calorie-unit">kcal/ngày</div>
+                        </div>
+
+                        <div class="nutrition-grid">
+                            <div class="nutrition-card">
+                                <div class="nutrition-icon">🍚</div>
+                                <div class="nutrition-name">Carbohydrate</div>
+                                <div class="nutrition-value" id="carb-value">--</div>
+                                <div class="nutrition-unit">gram/ngày</div>
+                            </div>
+                            <div class="nutrition-card">
+                                <div class="nutrition-icon">🥩</div>
+                                <div class="nutrition-name">Protein</div>
+                                <div class="nutrition-value" id="protein-value">--</div>
+                                <div class="nutrition-unit">gram/ngày</div>
+                            </div>
+                            <div class="nutrition-card">
+                                <div class="nutrition-icon">🥑</div>
+                                <div class="nutrition-name">Chất béo</div>
+                                <div class="nutrition-value" id="fat-value">--</div>
+                                <div class="nutrition-unit">gram/ngày</div>
+                            </div>
+                            <div class="nutrition-card">
+                                <div class="nutrition-icon">🥬</div>
+                                <div class="nutrition-name">Chất xơ</div>
+                                <div class="nutrition-value" id="fiber-value">--</div>
+                                <div class="nutrition-unit">gram/ngày</div>
+                            </div>
+                        </div>
+
+                        <div class="food-suggestions">
+                            <h4>🍽️ Món ăn gợi ý</h4>
+                            <div class="food-list" id="food-suggestions">
+                                <!-- Will be filled by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="resetForm()">Làm lại</button>
+                        <button class="btn btn-primary" onclick="goToLibrary()">Khám phá món ăn ngay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" aria-label="Toggle theme">
+        <span class="icon-light">🌙</span>
+        <span class="icon-dark">☀️</span>
+    </button>
+
+    <!-- JavaScript Files -->
+    <script src="js/theme.js"></script>
+    <script src="js/bmi-checker.js"></script>
+</body>
+</html>
