@@ -57,3 +57,4 @@ document.addEventListener('DOMContentLoaded', () => {
 // Export cho global scope (để có thể gọi từ onclick trong HTML)
 window.toggleTheme = () => ThemeManager.toggle();
 
+

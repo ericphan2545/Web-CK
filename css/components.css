@@ -73,6 +73,16 @@
     transform: translateY(-2px);
 }
 
+.nav a.nav-highlight {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav a.nav-highlight:hover {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
 /* ===== BUTTONS ===== */
 .btn {
     display: inline-flex;

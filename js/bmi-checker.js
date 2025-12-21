@@ -340,3 +340,4 @@ window.calculateBMI = () => BMIChecker.calculateBMI();
 window.goToLibrary = () => BMIChecker.goToLibrary();
 window.resetForm = () => BMIChecker.resetForm();
 
+
